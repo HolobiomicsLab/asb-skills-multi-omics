@@ -1,0 +1,61 @@
+# Community proposal queue — staged for the next curation wave.
+#
+# Entries here have been triaged and normalized by a curator pass (identity/DOI/OA
+# resolved) but are NOT in the release corpus. A maintainer reviews each against
+# governance/SOURCES.md of the registry and, on accept, moves the entry into the
+# corpus.yaml of the collection version being built, with status: included.
+# status: hold here means "queued, not shipped". This file sits outside every
+# collection tree, so the content gates never read it.
+#
+# Schema is asb-corpus/1.0 (same as corpus.yaml) so accepted entries paste in cleanly.
+
+schema: asb-corpus/1.0
+collection: multi-omics
+version: 1
+generated_on: '2027-01-02'
+source: community proposals (registry issue #15), curator-normalized
+policy: OPEN_ACCESS_POLICY.md (OA verified per entry; unresolved tiers flagged in triage)
+wave: community-2026-06
+summary:
+  total: 1
+  included: 0
+  hold: 1
+
+papers:
+- name: OmniPath Metabo
+  # DOI prefix 10.64898 is openRxiv (bioRxiv/medRxiv's registrant since the Cold Spring
+  # Harbor handover). It is NOT a typo for the legacy 10.1101 prefix. Do not "correct" it.
+  doi: 10.64898/2026.06.18.733117
+  title: 'OmniPath Metabo: chemical structures, interactions and mechanisms to study the metabolome'
+  year: 2026
+  category: multi-omics   # was `Databases` in the metabolomics queue
+  repo_url: https://github.com/saezlab/omnipath-metabo
+  status: hold
+  license_tier: open
+  wave: community-2026-06
+  resource_type: database-knowledge-base
+  source_issue: 15
+  access:
+    type: open-access
+    license: cc-by-4.0
+    is_oa: true
+    provenance: preprint   # bioRxiv; update to the canonical DOI once peer-reviewed
+    verified_via: biorxiv_api_license   # api.biorxiv.org reported license=cc_by
+    verified_on: '2026-07-10'
+    code_license: BSD-3-Clause   # saezlab/omnipath-metabo LICENSE
+  triage:
+    proposer: lfnothias
+    rationale: >-
+      A metabolome-oriented extension of the OmniPath knowledge base (Saez-Rodriguez
+      lab) linking chemical structures to interactions and mechanisms. Useful for
+      grounding agent tasks that connect annotated metabolites to biological context.
+    decision: accept
+    notes: >-
+      The preprint's licence was read from the bioRxiv API (cc_by), NOT inferred from
+      OPEN_ACCESS_POLICY.md's blanket "preprints are always CC-BY" rule — bioRxiv lets
+      authors choose CC-BY-NC-ND or no-reuse, so that rule can admit non-reusable text.
+      Repository is BSD-3-Clause. Re-point the entry at the peer-reviewed DOI on
+      publication, keeping this preprint as source_history.
+      Moved here from the metabolomics proposal queue on 2027-01-02 by maintainer
+      decision (issue 15 of the registry): a prior-knowledge resource for mechanistic
+      analysis across omics layers belongs to this collection.
